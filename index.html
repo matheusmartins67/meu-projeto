@@ -1,18 +1,780 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portal do Brasileirão</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+    background:linear-gradient(to bottom,#090909,#111,#161616);
+    font-family:'Oswald',sans-serif;
+    color:white;
+}
+
+/* TOPO */
+
+.topo{
+    background:linear-gradient(90deg,#b30000,#ff1e1e);
+    padding:30px;
+    text-align:center;
+    border-bottom:3px solid #ffffff15;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.topo h1{
+    font-size:42px;
+    text-transform:uppercase;
+}
+
+.topo p{
+    margin-top:10px;
+    color:#eee;
+    font-size:15px;
+}
+
+/* MENU */
+
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    background:#111;
+    padding:18px;
+    border-bottom:1px solid #222;
+    position:sticky;
+    top:0;
+    z-index:999;
+    flex-wrap:wrap;
+}
+
+.menu button{
+    background:#1c1c1c;
+    color:white;
+    border:1px solid #333;
+    padding:13px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+    font-size:15px;
+}
+
+.menu button:hover{
+    background:#ff1e1e;
+    border-color:#ff1e1e;
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(255,0,0,0.4);
+}
+
+/* CONTEÚDO */
+
+#conteudo{
+    max-width:1400px;
+    margin:auto;
+    padding:35px 25px;
+}
+
+/* TITULOS */
+
+h2{
+    font-size:30px;
+    margin-bottom:30px;
+    border-left:6px solid #ff1e1e;
+    padding-left:15px;
+    text-transform:uppercase;
+}
+
+/* CARD */
+
+.card{
+    display:flex;
+    gap:22px;
+    background:#181818;
+    margin-bottom:25px;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid #252525;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 5px 25px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#ff1e1e;
+    box-shadow:0 8px 30px rgba(255,0,0,0.2);
+}
+
+.card img{
+    width:340px;
+    height:210px;
+    object-fit:cover;
+    border-radius:14px;
+}
+
+.info{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.info h3{
+    color:#ff3c3c;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.info small{
+    color:#aaa;
+}
+
+.info p{
+    margin-top:14px;
+    color:#ddd;
+    line-height:1.8;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* TABELA */
+
+.tabela-card{
+    background:#181818;
+    padding:25px;
+    border-radius:18px;
+    border:1px solid #262626;
+    overflow-x:auto;
+    box-shadow:0 5px 25px rgba(0,0,0,0.35);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#c40000;
+    color:white;
+    padding:16px;
+    text-transform:uppercase;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #2b2b2b;
+    text-align:center;
+    font-size:14px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+tr:hover{
+    background:#202020;
+}
+
+/* STATUS */
+
+.liberta{
+    color:#00ff99;
+    font-weight:bold;
+}
+
+.pre{
+    color:#ffd600;
+    font-weight:bold;
+}
+
+.sula{
+    color:#00b7ff;
+    font-weight:bold;
+}
+
+.rebaixado{
+    color:#ff5252;
+    font-weight:bold;
+}
+
+/* FORMA */
+
+.forma{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+}
+
+.resultado{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.v{
+    background:#00c853;
+}
+
+.e{
+    background:#ffc107;
+    color:black;
+}
+
+.d{
+    background:#ff1744;
+}
+
+/* GRID ESTATÍSTICAS */
+
+.grid-estatisticas{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .card{
+        flex-direction:column;
+    }
+
+    .card img{
+        width:100%;
+    }
+
+    .menu{
+        flex-direction:column;
+    }
+
+    .menu button{
+        width:100%;
+    }
+
+    .grid-estatisticas{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
 
-    <h1>Nome:cacau</h1>
-    <h2>Raça: dachshund </h2>
-    <h3>Tamanho: anao</h3>
-    <h4>Pelagem: curto, chocolate tan</h4>
-    <h4>idade: 3 meses</h4>
-    <img src="cachorro.jpg" alt="" width="300">
-</body>
+<!-- TOPO -->
 
+<div class="topo">
+
+<h1>🏆 Portal do Brasileirão</h1>
+
+<p>
+Últimas notícias, clubes e estatísticas do futebol brasileiro
+</p>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu">
+
+<button onclick="mostrar('noticias')">
+📰 Notícias
+</button>
+
+<button onclick="mostrar('times')">
+⚽ Times
+</button>
+
+<button onclick="mostrar('tabela')">
+📋 Tabela Atualizada
+</button>
+
+<button onclick="mostrar('estatisticas')">
+📊 Estatísticas
+</button>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div id="conteudo"></div>
+
+<script>
+
+function mostrar(secao){
+
+/* NOTICIAS */
+
+if(secao === 'noticias'){
+
+document.getElementById("conteudo").innerHTML = `
+
+<h2>📰 Últimas notícias</h2>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>🔥 Rodada cheia de emoção</h3>
+
+<small>27/05/2026</small>
+
+<p>
+Grandes clássicos e viradas marcaram a rodada do Brasileirão.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>⚽ Artilheiros seguem decisivos</h3>
+
+<small>27/05/2026</small>
+
+<p>
+Os principais atacantes seguem brilhando na Série A.
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* TIMES */
+
+else if(secao === 'times'){
+
+document.getElementById("conteudo").innerHTML = `
+
+<h2>⚽ Clubes em destaque</h2>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>🟢 Palmeiras</h3>
+
+<small>27/05/2026</small>
+
+<p>
+O Palmeiras lidera a competição com campanha dominante.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>🔴 Flamengo</h3>
+
+<small>27/05/2026</small>
+
+<p>
+O Flamengo segue firme na disputa pelo título brasileiro.
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* TABELA */
+
+else if(secao === 'tabela'){
+
+document.getElementById("conteudo").innerHTML = `
+
+<h2>📋 Tabela Atualizada</h2>
+
+<div class="tabela-card">
+
+<table>
+
+<tr>
+<th>Pos</th>
+<th>Time</th>
+<th>Pts</th>
+<th>J</th>
+<th>V</th>
+<th>E</th>
+<th>D</th>
+<th>GP</th>
+<th>GC</th>
+<th>SG</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>🟢 Palmeiras</td>
+<td>38</td>
+<td>17</td>
+<td>11</td>
+<td>5</td>
+<td>1</td>
+<td>29</td>
+<td>13</td>
+<td>16</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>🔴 Flamengo</td>
+<td>31</td>
+<td>16</td>
+<td>9</td>
+<td>4</td>
+<td>3</td>
+<td>28</td>
+<td>16</td>
+<td>12</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>⚪ Fluminense</td>
+<td>30</td>
+<td>17</td>
+<td>9</td>
+<td>3</td>
+<td>5</td>
+<td>27</td>
+<td>22</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>🟡 Athletico-PR</td>
+<td>27</td>
+<td>17</td>
+<td>8</td>
+<td>3</td>
+<td>6</td>
+<td>23</td>
+<td>18</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>⚪ Bragantino</td>
+<td>26</td>
+<td>17</td>
+<td>8</td>
+<td>2</td>
+<td>7</td>
+<td>22</td>
+<td>18</td>
+<td>4</td>
+</tr>
+
+</table>
+
+</div>
+
+`;
+
+}
+
+/* ESTATISTICAS */
+
+else if(secao === 'estatisticas'){
+
+document.getElementById("conteudo").innerHTML = `
+
+<h2>
+📊 Estatísticas do Brasileirão
+</h2>
+
+<div class="grid-estatisticas">
+
+<!-- ARTILHARIA -->
+
+<div class="tabela-card">
+
+<h3 style="
+margin-bottom:20px;
+color:#ff3c3c;
+font-size:24px;
+text-transform:uppercase;
+">
+⚽ Artilharia
+</h3>
+
+<table>
+
+<tr>
+<th>Pos</th>
+<th>Jogador</th>
+<th>Clube</th>
+<th>Gols</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Pedro</td>
+<td>🔴 Flamengo</td>
+<td>18</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Calleri</td>
+<td>⚪ São Paulo</td>
+<td>15</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Hulk</td>
+<td>⚫ Atlético-MG</td>
+<td>14</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Vegetti</td>
+<td>⚫ Vasco</td>
+<td>13</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Lucero</td>
+<td>🔵 Fortaleza</td>
+<td>12</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Raphael Veiga</td>
+<td>🟢 Palmeiras</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Paulinho</td>
+<td>⚫ Atlético-MG</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Yuri Alberto</td>
+<td>⚫ Corinthians</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Germán Cano</td>
+<td>⚪ Fluminense</td>
+<td>9</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Everaldo</td>
+<td>🔵 Bahia</td>
+<td>9</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ASSISTÊNCIAS -->
+
+<div class="tabela-card">
+
+<h3 style="
+margin-bottom:20px;
+color:#00b7ff;
+font-size:24px;
+text-transform:uppercase;
+">
+🎯 Assistências
+</h3>
+
+<table>
+
+<tr>
+<th>Pos</th>
+<th>Jogador</th>
+<th>Clube</th>
+<th>Assist.</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Arrascaeta</td>
+<td>🔴 Flamengo</td>
+<td>12</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Raphael Veiga</td>
+<td>🟢 Palmeiras</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Ganso</td>
+<td>⚪ Fluminense</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Alan Patrick</td>
+<td>🔴 Internacional</td>
+<td>9</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Lucas Moura</td>
+<td>⚪ São Paulo</td>
+<td>8</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Savarino</td>
+<td>⭐ Botafogo</td>
+<td>8</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Scarpa</td>
+<td>⚫ Atlético-MG</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Cauly</td>
+<td>🔵 Bahia</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Payet</td>
+<td>⚫ Vasco</td>
+<td>6</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Cristaldo</td>
+<td>🔵 Grêmio</td>
+<td>6</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>🔥 Destaque da temporada</h3>
+
+<small>Brasileirão 2026</small>
+
+<p>
+Pedro lidera a artilharia do campeonato e vem sendo decisivo
+na campanha do Flamengo.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1508098682722-e99c643e7485?q=80&w=1200&auto=format&fit=crop">
+
+<div class="info">
+
+<h3>🎯 Maestro das assistências</h3>
+
+<small>Brasileirão 2026</small>
+
+<p>
+Arrascaeta domina o ranking de assistências com visão de jogo
+e passes decisivos.
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+/* INICIO */
+
+mostrar('noticias');
+
+</script>
+
+</body>
 </html>
